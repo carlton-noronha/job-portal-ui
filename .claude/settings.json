@@ -1,5 +1,9 @@
 {
   "enabledPlugins": {
     "commit-commands@claude-plugins-official": true
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "powershell -NoProfile -File C:/Users/carltnoronha/Documents/Claude/job-portal-ui/.claude/statusline.ps1"
   }
 }

@@ -5,5 +5,37 @@
   "statusLine": {
     "type": "command",
     "command": "powershell -NoProfile -File C:/Users/carltnoronha/Documents/Claude/job-portal-ui/.claude/statusline.ps1"
+  },
+  "hooks": {
+    "Notification": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe -Command \"[System.Reflection.Assembly]::LoadWithPartialName('System.Windows.Forms'); [System.Windows.Forms.MessageBox]::Show('Claude Code needs your attention', 'Claude Code')\""
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .claude/hooks/secret-guard.js"
+          },
+          {
+            "type": "command",
+            "command": "node .claude/hooks/line-limit.js"
+          },
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -File .claude/hooks/protect-files.ps1"
+          }
+        ]
+      }
+    ]
   }
 }

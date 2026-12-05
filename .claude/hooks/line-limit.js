@@ -9,7 +9,7 @@
 
 import { readFileSync } from "fs";
 
-const LINE_LIMIT = 50;
+const LINE_LIMIT = 1000;
 
 function getResultingContent(toolName, toolInput) {
 	if (toolName === "Write") {
